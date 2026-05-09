@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario - Diseño Nuevo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="cabecera-principal">
+        <div class="contenedor-cabecera">
+            <h1>📋 Registro de Usuario</h1>
+            <p>Llena todos los campos para registrarte</p>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+        <div id="ventanita" class="ventanita-aviso" style="display: none;">
+            ✅ ¡Registro exitoso! Tu cuenta fue creada 🎉
+        </div>
+
+        <div class="tarjeta-registro">
+            <form id="formularioRegistro" class="formulario-estilo">
+
+                <div class="fila campo-foto">
+                    <div class="grupo">
+                        <label>Foto de Perfil</label>
+                        <div class="area-foto">
+                            <img src="https://picsum.photos/id/22/150/150" alt="Foto de perfil">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fila dos-columnas">
+                    <div class="grupo">
+                        <span class="icono">👤</span>
+                        <label>Nombre Completo</label>
+                        <input type="text" required placeholder="Tu nombre completo">
+                    </div>
+                    <div class="grupo">
+                        <span class="icono">✉️</span>
+                        <label>Correo Electrónico</label>
+                        <input type="email" required placeholder="tu@correo.com">
+                    </div>
+                </div>
+
+                <div class="fila dos-columnas">
+                    <div class="grupo">
+                        <span class="icono">🔒</span>
+                        <label>Contraseña</label>
+                        <input type="password" minlength="8" required placeholder="Mínimo 8 caracteres">
+                        <small>* Obligatorio</small>
+                    </div>
+                    <div class="grupo">
+                        <span class="icono">📅</span>
+                        <label>Fecha de Nacimiento</label>
+                        <input type="date" required>
+                    </div>
+                </div>
+
+                <div class="fila dos-columnas">
+                    <div class="grupo">
+                        <span class="icono">🎨</span>
+                        <label>Color Favorito</label>
+                        <input type="color" class="color-input">
+                    </div>
+                    <div class="grupo">
+                        <span class="icono">🌍</span>
+                        <label>País</label>
+                        <input list="listaPaises" required placeholder="Selecciona">
+                        <datalist id="listaPaises">
+                            <option value="México">
+                            <option value="Estados Unidos">
+                            <option value="España">
+                            <option value="Colombia">
+                            <option value="Argentina">
+                            <option value="Chile">
+                            <option value="Perú">
+                            <option value="Ecuador">
+                            <option value="Bolivia">
+                            <option value="Uruguay">
+                        </datalist>
+                    </div>
+                </div>
+
+                <div class="fila">
+                    <button type="submit" class="boton-enviar">🚀 Registrar Ahora</button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <footer class="pie-pagina">
+        <p>© 2026 Registro de Usuario</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('formularioRegistro');
+        const ventanita = document.getElementById('ventanita');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            ventanita.style.display = 'block';
+            form.reset();
+            setTimeout(() => ventanita.style.display = 'none', 5000);
+        });
+    </script>
+
+</body>
+</html>
